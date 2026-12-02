@@ -12,6 +12,16 @@ for your own iPhone or iPad.
 
 The IPA does not include Ocarina of Time, a ROM, or generated game data.
 
+## Install options
+
+| Option | Status | What to do |
+|---|---|---|
+| Make your own IPA with PadMint | **Available now** | On an Apple Silicon Mac, or on [GitHub's free Mac](https://github.com/chrissotraidis/padmint#github-cloud-build-no-mac-needed) without one, [PadMint](https://github.com/chrissotraidis/padmint/releases/latest) builds HarkinianPad from this repository's latest release and saves an unsigned IPA. Install it with AltStore Classic, SideStore or Sideloadly. See [Get started](../README.md#get-started). |
+| AltStore PAL / computer-free install | **Not available** | The current IPA is not an AltStore PAL release. Installing AltStore Classic through PAL does not remove Classic's requirement for AltServer on a Mac or Windows PC. |
+| Local iPad build | **Available now** | Build and sign with your Apple development team using [BUILDING.md](BUILDING.md). |
+| Simulator | **Available now** | Best for development and UI testing. It is not a substitute for physical-device testing. |
+| App Store / TestFlight | **Not announced** | No listing or public TestFlight currently exists. |
+
 ## Install
 
 1. Install AltStore Classic by following its official

@@ -29,6 +29,12 @@ only Python; the iOS app still requires Xcode. See
 brew install cmake
 ```
 
+Current source generates port resources with Python and fetches the iOS
+libraries through CMake. Desktop SDL2, GLEW, Ninja and pkg-config are no longer
+player-build prerequisites. The current public release still uses its older
+recipe, so PadMint players install the libraries listed in the
+[README](../README.md#get-started).
+
 ## Clean-machine build
 
 On another Mac, clone only HarkinianPad and optionally place one legally
@@ -53,6 +59,35 @@ Builds emit stage timings and source identities. `sources.lock.json` is the pin
 inventory; `scripts/verify-sources.py` checks the complete prepared trees before
 configuration. Unknown local edits stop the build without resetting sources.
 Preserve and inspect those edits; do not delete a checkout as a repair shortcut.
+
+## Signed device build in one step
+
+```sh
+git clone https://github.com/chrissotraidis/harkinianpad.git
+cd harkinianpad
+
+# Simulator
+scripts/build-ios.sh --simulator
+
+# Physical iPhone or iPad
+DEVELOPMENT_TEAM=ABCDE12345 \
+BUNDLE_ID=com.yourname.harkinianpad \
+scripts/build-ios.sh --device
+```
+
+Replace `ABCDE12345` with the 10-character team identifier shown in Xcode and
+use a bundle identifier that belongs to you. The device app is written to:
+
+```text
+build-ios-soh/soh/Release-iphoneos/HarkinianPad.app
+```
+
+If Xcode needs to register the device or create a provisioning profile, open
+`build-ios-soh/Ship.xcodeproj`, select the `soh` target and your device, then
+choose your team under **Signing & Capabilities**.
+
+Before publishing or sharing a build, follow the
+[release checklist](RELEASE_CHECKLIST.md).
 
 ## Reproduce the source and app build
 
@@ -345,3 +380,51 @@ Do not call the port complete until the physical-device gates in
 4. Exercise speaker, headphones/Bluetooth, and a real audio interruption.
 5. Re-run `REQUIRE_SIGNED=1 scripts/package-ios.sh`, install the result, and
    record the bundle ID, version, device/OS, archive hash, and observed result.
+
+## Reproducible and ROM-free
+
+```mermaid
+flowchart LR
+    A["HarkinianPad scripts"] --> B["Pinned maintained source"]
+    B --> C["Committed iOS integration"]
+    C --> D["iOS app or unsigned preview IPA"]
+    E["Your supported ROM"] --> F["Files-visible app folder"]
+    D --> G["Local extraction"]
+    F --> G
+    G --> H["Local oot.o2r and gameplay"]
+```
+
+The compile never reads your ROM. `scripts/build-ios.sh` fetches exact maintained
+submodule commits, verifies their contents and modes, generates
+Shipwright's ROM-free `soh.o2r`, and builds the app. Your ROM is introduced
+only after installation.
+
+Releases publish no IPA. The packaging step is for your own local builds.
+CI compiles and checks the package without uploading a downloadable full app.
+An unsigned or ROM-free package is not automatically cleared for publication.
+The audit rejects Simulator products, stale signing material, original ROMs,
+ROM-derived `oot*.o2r`/`.otr` files, and prohibited game data. Your local IPA
+is an unsigned, self-signable package, not a public download, App Store or
+TestFlight artifact. It does not currently carry a standalone Apple privacy
+manifest, which remains an official-store distribution gate.
+
+## Project map
+
+| Path | Purpose |
+|---|---|
+| [`scripts/build-ios.sh`](../scripts/build-ios.sh) | Complete Simulator or device build |
+| [`scripts/package-ios.sh`](../scripts/package-ios.sh) | Unsigned/signed IPA and game-data audit |
+| [`scripts/check-repo-safety.sh`](../scripts/check-repo-safety.sh) | Fast tracked-asset, history, patch, script, and documentation gate |
+| [`patches/`](../patches/) | Historical Preview 5 patch mapping; not used by normal builds |
+| [`docs/BUILDING.md`](BUILDING.md) | Full build, signing, installation, and testing guide |
+| [`docs/INSTALL_IPA.md`](INSTALL_IPA.md) | Developer-preview IPA installation with AltStore Classic |
+| [`docs/RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) | Source and IPA publication gates |
+| [`docs/CONTROLS.md`](CONTROLS.md) | Player-facing touch and controller behavior |
+| [`docs/touch-controls-design.md`](touch-controls-design.md) | Touch layout and input contract |
+| [`docs/native-hud-touch-experiment.md`](native-hud-touch-experiment.md) | Native HUD touch implementation history and physical test log |
+| [`docs/customizable-touch-controls.md`](customizable-touch-controls.md) | Default movable/resizable touch controls and legacy fallback |
+| [`docs/remaining-work.md`](remaining-work.md) | Evidence ledger and remaining gates |
+| [`ref/`](../ref/) | Ignored local reference area; only its safety README is tracked |
+
+Build directories, artifacts, ROMs, and ROM-derived
+archives are ignored and must never be committed.

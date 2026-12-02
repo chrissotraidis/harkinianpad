@@ -59,12 +59,13 @@ brew install cmake ninja pkgconf sdl2 glew nlohmann-json libpng libzip \
    unzip it and double-click `PadMint.command`.
 2. Choose HarkinianPad. PadMint builds the app from this repository's
    [latest release](https://github.com/chrissotraidis/harkinianpad/releases/latest)
-   (about 15 minutes) and saves an unsigned IPA in your Downloads folder.
+   (about 15 minutes) and saves `HarkinianPad-0.2.4-preview.11-unsigned.ipa` in
+   your Downloads folder.
 3. Install the IPA with your sideloading tool. The
    [AltStore Classic guide](docs/INSTALL_IPA.md) walks through it. Then add your
    ROM as described under [First launch](#first-launch).
 
-Keep the IPA you made for yourself.
+Releases publish no IPA, so keep the IPA you made for yourself.
 
 **No Mac?** You can build the iPhone and iPad app on GitHub's free Mac from
 Windows, Linux or any computer with a web browser. Follow

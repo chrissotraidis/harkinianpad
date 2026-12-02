@@ -1,10 +1,9 @@
 # Rights and licensing boundary
 
-Copyright (c) 2026 Chris Sotraidis. All rights reserved.
-
-Unless a file says otherwise, no license is granted for HarkinianPad-owned
-integration code, scripts, documentation, artwork, or original patch content.
-Public access to this repository does not change that default.
+HarkinianPad-owned integration code, scripts, documentation, artwork and original
+patch content are released under the [MIT License](LICENSE). The license
+covers only that work. It grants no rights to third-party projects or game
+content.
 
 HarkinianPad builds against pinned third-party projects, including Ship of
 Harkinian/Shipwright, libultraship, and their dependencies. This notice does

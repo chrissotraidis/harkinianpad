@@ -256,10 +256,8 @@ with your device, its OS version and the steps that led to it.
 
 Each upstream component retains its own license and copyright. Libultraship,
 Torch, SDL and their dependencies carry their respective licenses.
-HarkinianPad-owned integration code, scripts, documentation, artwork and
-original patch content are publicly readable but currently carry no license
-grant. HarkinianPad is therefore source-available, not broadly redistributable
-open source.
+HarkinianPad's own integration code, scripts, documentation, artwork and
+original patch content are released under the [MIT License](LICENSE).
 
 The pinned Shipwright tree also has no top-level license. Shipwright's official
 [modding guide](https://github.com/HarbourMasters/Shipwright/blob/da4e6dc3321bda48a313b162261156580bc376f4/docs/MODDING.md)

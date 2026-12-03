@@ -223,6 +223,16 @@ version, the HarkinianPad version and build, your sideloading tool, and the
 steps that led to the problem. Report credential, archive-handling or
 code-execution risks privately, as described in [Security](SECURITY.md).
 
+Two files show what happened:
+
+- **The game's log:** in the Files app, open **On My iPhone** (or **On My
+  iPad**) **→ HarkinianPad → logs** and attach **Ship of Harkinian.log**.
+  It keeps earlier sessions too, so the crashed one is still there after you
+  reopen the game.
+- **After a crash:** iOS keeps a crash report in **Settings → Privacy &
+  Security → Analytics & Improvements → Analytics Data**. Attach the newest
+  entry with HarkinianPad's name.
+
 Never attach or request game data. That includes ROMs, `oot.o2r` archives,
 saves, certificates and provisioning profiles.
 

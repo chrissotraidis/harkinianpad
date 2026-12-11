@@ -20,7 +20,7 @@ keyboards, pointing devices and iOS game controllers to Ocarina of Time. Supply
 your own supported copy of the game.
 
 HarkinianPad packages the full [Ship of Harkinian](https://github.com/HarbourMasters/Shipwright)
-source port by Harbour Masters as a native iOS and iPadOS app. Version 0.2.4
+source port by Harbour Masters as a native iOS and iPadOS app. Version 0.2.5
 integrates Ship of Harkinian 9.3.1. It renders through Metal, imports your ROM
 through Files, and has a landscape touch controller that can hide whenever a
 physical controller is connected. This repository holds the mobile integration
@@ -59,7 +59,7 @@ brew install cmake ninja pkgconf sdl2 glew nlohmann-json libpng libzip \
    unzip it and double-click `PadMint.command`.
 2. Choose HarkinianPad. PadMint builds the app from this repository's
    [latest release](https://github.com/chrissotraidis/harkinianpad/releases/latest)
-   (about 15 minutes) and saves `HarkinianPad-0.2.4-preview.11-unsigned.ipa` in
+   (about 15 minutes) and saves `HarkinianPad-0.2.5-preview.12-unsigned.ipa` in
    your Downloads folder.
 3. Install the IPA with your sideloading tool. The
    [AltStore Classic guide](docs/INSTALL_IPA.md) walks through it. Then add your
@@ -94,11 +94,12 @@ are ignored by Git and rejected by the repository's package audit.
 
 ## Current status
 
-HarkinianPad 0.2.4 (build 11) is the current release, on Ship of Harkinian
-9.3.1. On a TV or monitor connected to an iPad, the game now comes up the right
-way up and fills the screen. In November 2026 it was
-installed over the previous build on an iPad Pro, with saves kept, and played on
-a 1280×720 TV with a controller.
+HarkinianPad 0.2.5 (build 12) is the current release, on Ship of Harkinian
+9.3.1. It adds the verified patch queue against upstream Shipwright,
+libultraship and ZAPDTR ([#28](https://github.com/chrissotraidis/harkinianpad/pull/28))
+and documents where to find the app's log and crash reports ([#46](https://github.com/chrissotraidis/harkinianpad/pull/46)).
+In November 2026, 0.2.4 was installed over the previous build on an iPad Pro,
+with saves kept, and played on a 1280×720 TV with a controller.
 
 Earlier development builds were signed, installed and played on a 12.9-inch
 iPad Pro (6th generation) running iPadOS 26.5.2. Files import, on-device archive

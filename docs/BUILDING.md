@@ -149,8 +149,8 @@ Shipwright source version. The defaults are:
 
 | Field | Value |
 |---|---|
-| App version | `0.2.4` |
-| Build number | `11` |
+| App version | `0.2.5` |
+| Build number | `12` |
 | Bundle identifier | `com.chrissotraidis.harkinianpad` |
 
 For a later preview, increment the build number without changing the app
@@ -207,7 +207,7 @@ scripts/package-ios.sh
 ```
 
 The default output is
-`artifacts/HarkinianPad-0.2.4-preview.11-unsigned.ipa`. It is deliberately
+`artifacts/HarkinianPad-0.2.5-preview.12-unsigned.ipa`. It is deliberately
 unsigned so AltStore Classic or another compatible personal-signing tool can
 re-sign it for the installer's device.
 
